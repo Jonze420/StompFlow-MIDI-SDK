@@ -9,6 +9,9 @@
     "android": {
       "package": "org.stompflow.hardwaretestlab"
     },
-    "plugins": []
+    "plugins": [],
+    "platforms": [
+      "android"
+    ]
   }
 }
