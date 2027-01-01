@@ -3,6 +3,7 @@
 **Project:** StompFlow MIDI SDK  
 **Repository:** `Jonze420/StompFlow-MIDI-SDK`  
 **Branch:** `feat/android-usb-midi-hardware-lab`  
+**Pull request:** [#1](https://github.com/Jonze420/StompFlow-MIDI-SDK/pull/1) — open, not merged  
 **Work type:** Android USB MIDI transport and Hardware Test Lab
 
 ## Summary
@@ -20,7 +21,8 @@ Started the first native hardware transport and diagnostics application. The ada
 ## Evidence
 - **SOURCE:** Android's public `android.media.midi` API supports USB MIDI enumeration, device opening, MIDI ports, and hotplug callbacks.
 - **SOURCE:** Expo recommends standalone modules when native code is shared across multiple apps; native code changes require rebuilding the app.
-- **VERIFIED:** Feature branch exists and source files were committed to GitHub.
+- **VERIFIED:** Feature branch exists, implementation files were committed to GitHub, and PR #1 was opened against main (not merged).
+- **UNVERIFIED:** GitHub Actions lookup returned no workflow run or commit status for the latest inspected PR head; do not interpret this as a pass.
 - **UNVERIFIED:** TypeScript build/tests, Kotlin/Gradle build, Expo prebuild, Android installation, and physical FM-1 session have not been performed.
 - **TODO:** Generate and commit `pnpm-lock.yaml`; verify package resolution in a real checkout.
 - **TODO:** Compile native module and fix any Kotlin/Expo Gradle integration issues.
