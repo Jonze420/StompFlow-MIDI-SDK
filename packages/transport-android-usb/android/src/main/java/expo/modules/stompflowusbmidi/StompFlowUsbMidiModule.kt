@@ -94,12 +94,18 @@ class StompFlowUsbMidiModule : Module() {
           val inputs = mutableMapOf<Int, MidiInputPort>()
           val outputs = mutableMapOf<Int, MidiOutputPort>()
 
-          for (portIndex in 0 until info.inputPortCount) {
+          val deviceInputPortNumbers = info.ports
+            .filter { it.type == MidiDeviceInfo.PortInfo.TYPE_INPUT }
+            .map { it.portNumber }
+          for (portIndex in deviceInputPortNumbers) {
             val port = device.openInputPort(portIndex)
             if (port != null) inputs[portIndex] = port
           }
 
-          for (portIndex in 0 until info.outputPortCount) {
+          val deviceOutputPortNumbers = info.ports
+            .filter { it.type == MidiDeviceInfo.PortInfo.TYPE_OUTPUT }
+            .map { it.portNumber }
+          for (portIndex in deviceOutputPortNumbers) {
             val port = device.openOutputPort(portIndex)
             if (port != null) {
               val receiver = object : MidiReceiver() {
