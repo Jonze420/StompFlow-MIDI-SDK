@@ -3,6 +3,7 @@
   "references": [
     { "path": "./packages/midi-core" },
     { "path": "./packages/midi-clock" },
-    { "path": "./packages/driver-mwave-fm1" }
+    { "path": "./packages/driver-mwave-fm1" },
+    { "path": "./packages/transport-android-usb" }
   ]
 }

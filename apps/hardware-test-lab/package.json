@@ -1,0 +1,22 @@
+{
+  "name": "@stompflow/hardware-test-lab",
+  "version": "0.1.0",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "start": "expo start --dev-client",
+    "android": "expo run:android",
+    "prebuild:android": "expo prebuild --platform android",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@stompflow/midi-core": "workspace:*",
+    "@stompflow/driver-mwave-fm1": "workspace:*",
+    "@stompflow/transport-android-usb": "workspace:*",
+    "expo": "~58.0.0",
+    "expo-dev-client": "~58.0.23",
+    "react": "19.3.0",
+    "react-native": "0.88.0"
+  }
+}

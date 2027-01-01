@@ -1,0 +1,15 @@
+{
+  "name": "@stompflow/transport-android-usb",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./native": { "types": "./dist/native.d.ts", "import": "./dist/native.js" }
+  },
+  "scripts": { "build": "tsc -b", "typecheck": "tsc -b --pretty" },
+  "dependencies": { "@stompflow/midi-core": "workspace:*" },
+  "peerDependencies": { "expo-modules-core": "*" }
+}
