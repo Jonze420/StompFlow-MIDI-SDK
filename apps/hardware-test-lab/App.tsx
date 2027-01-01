@@ -27,6 +27,7 @@ export default function App() {
   const [lastMessage, setLastMessage] = useState("No MIDI input received yet.");
   const subscriptions = useRef(new Map<string, () => void>());
   const activeDeviceId = useRef<string | null>(null);
+  const selectedIdRef = useRef<string | null>(null);
 
   const selectedDevice = useMemo(
     () => devices.find((device) => device.id === selectedId) ?? null,
@@ -48,9 +49,11 @@ export default function App() {
     try {
       const found = await transport.listDevices();
       setDevices(found);
-      if (selectedId && !found.some((device) => device.id === selectedId)) {
+      const currentSelectedId = selectedIdRef.current;
+      if (currentSelectedId && !found.some((device) => device.id === currentSelectedId)) {
         stopMonitoring();
         activeDeviceId.current = null;
+        selectedIdRef.current = null;
         setSelectedId(null);
         setConnected(false);
         setInputs([]);
@@ -93,6 +96,7 @@ export default function App() {
       activeDeviceId.current = null;
     }
     stopMonitoring();
+    selectedIdRef.current = device.id;
     setSelectedId(device.id);
     setConnected(false);
     setInputs([]);
