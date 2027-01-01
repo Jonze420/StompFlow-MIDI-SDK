@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "StompFlow Hardware Test Lab",
+    "slug": "stompflow-hardware-test-lab",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "android": {
+      "package": "org.stompflow.hardwaretestlab"
+    },
+    "plugins": []
+  }
+}
