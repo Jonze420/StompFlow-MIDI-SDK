@@ -1,0 +1,8 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/midi-core" },
+    { "path": "./packages/midi-clock" },
+    { "path": "./packages/driver-mwave-fm1" }
+  ]
+}
