@@ -4,6 +4,7 @@
 **Repository:** `Jonze420/StompFlow-MIDI-SDK`  
 **Default branch:** `main`  
 **Implementation branch:** `feat/android-usb-midi-hardware-lab`  
+**Pull request:** [#1](https://github.com/Jonze420/StompFlow-MIDI-SDK/pull/1) — open, not merged  
 **SDK version:** `0.1.0`  
 **Scope:** Android USB MIDI 1.0 transport and Expo Hardware Test Lab.
 
@@ -22,8 +23,8 @@ Build one offline-first MIDI SDK for StompFlow, StompFlow Synth / TeensyApp, and
 |---|---|---|
 | Android MIDI API selection | SOURCE | Public Android `android.media.midi` API supports USB MIDI and MIDI input/output ports. |
 | Expo native module architecture | SOURCE | Standalone Expo modules are intended for reusable native code across multiple apps. |
-| Feature branch and source files | VERIFIED | Branch and files are present on GitHub. |
-| TypeScript adapter tests | UNVERIFIED | Test source added; not executed in this environment. |
+| Feature branch and source files | VERIFIED | Branch and files are present on GitHub; PR #1 is open and not merged. |
+| TypeScript adapter tests | UNVERIFIED | Test source added; not executed in this environment. No GitHub Actions run was returned for the latest inspected PR head. |
 | Kotlin/Gradle compilation | UNVERIFIED | Not built. |
 | Expo prebuild / Android dev build | UNVERIFIED | Not run. |
 | Physical USB MIDI enumeration | TODO | Requires Android host device and USB MIDI hardware. |
@@ -40,14 +41,15 @@ Build one offline-first MIDI SDK for StompFlow, StompFlow Synth / TeensyApp, and
 - Rebuild the native app after changes to Kotlin or Expo module configuration. Expo Go cannot load this custom native module.
 
 ## Next actions
-1. Run pnpm install in a real checkout and commit the generated lockfile.
-2. Run pnpm typecheck and pnpm test; fix all failures.
-3. Run Expo prebuild and compile/install the Android development build.
-4. Confirm USB MIDI feature support and test a known class-compliant USB MIDI device.
-5. Test physical FM-1: enumerate, inspect ports, monitor incoming bytes, send Note On/Off, disconnect/reconnect.
-6. Record device revision, exact Groove OS version, Android model/build, cable/OTG adapter, SDK commit, raw messages, audible result, and logcat.
-7. Add exportable diagnostic report and regression coverage for hotplug/repeated connections.
-8. Only after USB validation, implement BLE-MIDI separately.
+1. Resolve PR #1 validation status; the current workflow lookup returned no run/status for the latest branch commit. Run checks in a real checkout if Actions remains unavailable.
+2. Run pnpm install in a real checkout and commit the generated lockfile.
+3. Run pnpm typecheck and pnpm test; fix all failures.
+4. Run Expo prebuild and compile/install the Android development build.
+5. Confirm USB MIDI feature support and test a known class-compliant USB MIDI device.
+6. Test physical FM-1: enumerate, inspect ports, monitor incoming bytes, send Note On/Off, disconnect/reconnect.
+7. Record device revision, exact Groove OS version, Android model/build, cable/OTG adapter, SDK commit, raw messages, audible result, and logcat.
+8. Add exportable diagnostic report and regression coverage for hotplug/repeated connections.
+9. Only after USB validation, implement BLE-MIDI separately.
 
 ## Guardrails
 No consumer app repository, application ID, signing configuration, store release pipeline, or Groove OS firmware was modified. Do not merge, publish a package, or deploy without explicit user authorization.
