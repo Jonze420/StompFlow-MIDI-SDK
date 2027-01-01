@@ -79,7 +79,6 @@ class StompFlowUsbMidiModule : Module() {
         return@AsyncFunction
       }
 
-      // Opening an already-open device is idempotent and avoids duplicate receivers.
       if (sessions.containsKey(deviceId)) {
         promise.resolve(mapOf("deviceId" to deviceId, "alreadyOpen" to true))
         return@AsyncFunction
@@ -166,10 +165,10 @@ class StompFlowUsbMidiModule : Module() {
     val properties = info.properties
     val inputPorts = info.ports
       .filter { it.type == MidiDeviceInfo.PortInfo.TYPE_INPUT }
-      .mapIndexed { index, port -> mapOf("portNumber" to index, "name" to (port.name ?: "Device input $index")) }
+      .map { port -> mapOf("portNumber" to port.portNumber, "name" to (port.name ?: "Device input ${port.portNumber}")) }
     val outputPorts = info.ports
       .filter { it.type == MidiDeviceInfo.PortInfo.TYPE_OUTPUT }
-      .mapIndexed { index, port -> mapOf("portNumber" to index, "name" to (port.name ?: "Device output $index")) }
+      .map { port -> mapOf("portNumber" to port.portNumber, "name" to (port.name ?: "Device output ${port.portNumber}")) }
 
     return mapOf(
       "id" to info.id,
