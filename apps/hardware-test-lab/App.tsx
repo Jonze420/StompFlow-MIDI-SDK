@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Pressable,
@@ -14,7 +14,6 @@ import type { MidiDeviceInfo, MidiInput, MidiOutput, MidiMessage } from "@stompf
 import { fm1Driver } from "@stompflow/driver-mwave-fm1";
 
 const transport = createAndroidUsbMidiTransport(AndroidUsbMidiNative);
-
 type LogEntry = { at: string; level: "info" | "success" | "warning" | "error"; text: string };
 
 export default function App() {
@@ -25,7 +24,9 @@ export default function App() {
   const [outputs, setOutputs] = useState<readonly MidiOutput[]>([]);
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [busy, setBusy] = useState(false);
-  const [lastMessage, setLastMessage] = useState<string>("No MIDI input received yet.");
+  const [lastMessage, setLastMessage] = useState("No MIDI input received yet.");
+  const subscriptions = useRef(new Map<string, () => void>());
+  const activeDeviceId = useRef<string | null>(null);
 
   const selectedDevice = useMemo(
     () => devices.find((device) => device.id === selectedId) ?? null,
@@ -37,12 +38,19 @@ export default function App() {
     setLogs((current) => [{ at: new Date().toLocaleTimeString(), level, text }, ...current].slice(0, 100));
   };
 
+  const stopMonitoring = () => {
+    subscriptions.current.forEach((unsubscribe) => unsubscribe());
+    subscriptions.current.clear();
+  };
+
   const refresh = async () => {
     setBusy(true);
     try {
       const found = await transport.listDevices();
       setDevices(found);
       if (selectedId && !found.some((device) => device.id === selectedId)) {
+        stopMonitoring();
+        activeDeviceId.current = null;
         setSelectedId(null);
         setConnected(false);
         setInputs([]);
@@ -70,13 +78,21 @@ export default function App() {
     return () => {
       added.remove();
       removed.remove();
-      if (selectedId) void transport.disconnect(selectedId);
+      stopMonitoring();
+      const deviceId = activeDeviceId.current;
+      activeDeviceId.current = null;
+      if (deviceId) void transport.disconnect(deviceId);
     };
-    // Native event subscriptions are mounted once for the app session.
+    // This effect owns the native hotplug subscriptions for the app lifetime.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const selectDevice = (device: MidiDeviceInfo) => {
+    if (activeDeviceId.current) {
+      void transport.disconnect(activeDeviceId.current);
+      activeDeviceId.current = null;
+    }
+    stopMonitoring();
     setSelectedId(device.id);
     setConnected(false);
     setInputs([]);
@@ -89,6 +105,7 @@ export default function App() {
     setBusy(true);
     try {
       await transport.connect(selectedId);
+      activeDeviceId.current = selectedId;
       const [deviceInputs, deviceOutputs] = await Promise.all([
         transport.listInputs(selectedId),
         transport.listOutputs(selectedId),
@@ -107,7 +124,9 @@ export default function App() {
   const disconnect = async () => {
     if (!selectedId) return;
     try {
+      stopMonitoring();
       await transport.disconnect(selectedId);
+      activeDeviceId.current = null;
       setConnected(false);
       setInputs([]);
       setOutputs([]);
@@ -118,13 +137,13 @@ export default function App() {
   };
 
   const listen = (input: MidiInput) => {
+    subscriptions.current.get(input.info.id)?.();
     const unsubscribe = input.onMessage((message: MidiMessage) => {
       const hex = [...message.data].map((byte) => byte.toString(16).padStart(2, "0")).join(" ");
       setLastMessage(`${input.info.name}: ${hex}`);
     });
-    log(`Monitoring ${input.info.name}. Leave this screen open while testing.`);
-    // Listener cleanup occurs when this app screen unmounts or the test is reset.
-    activeSubscriptions.push(unsubscribe);
+    subscriptions.current.set(input.info.id, unsubscribe);
+    log(`Monitoring ${input.info.name}.`);
   };
 
   const sendNoteTest = async () => {
@@ -138,7 +157,7 @@ export default function App() {
       log("Sent Note On: channel 1, middle C (60), velocity 96.", "success");
       await new Promise((resolve) => setTimeout(resolve, 350));
       output.send({ data: Uint8Array.from([0x80, 60, 0]) });
-      log("Sent matching Note Off. Confirm the FM-1 response by listening to its audio output.", "success");
+      log("Sent matching Note Off. Confirm the FM-1 response through its audio output.", "success");
     } catch (error) {
       log(error instanceof Error ? error.message : "MIDI note test failed.", "error");
     }
@@ -174,7 +193,7 @@ export default function App() {
           <View style={styles.actions}>
             <Action label={connected ? "Disconnect" : "Connect selected"} onPress={() => void (connected ? disconnect() : connect())} disabled={!selectedId || busy} secondary={connected} />
           </View>
-          <Text style={styles.muted}>Android will manage USB MIDI enumeration and system access. If prompted, approve the connection for this app.</Text>
+          <Text style={styles.muted}>Android manages USB MIDI access. Approve the system connection prompt if shown.</Text>
         </Section>
 
         <Section title="2. MIDI ports">
@@ -185,7 +204,7 @@ export default function App() {
                 <Text style={styles.portName}>App input ← {input.info.name}</Text>
                 <Text style={styles.muted}>Receives messages from the hardware</Text>
               </View>
-              <Action label="Monitor" onPress={() => listen(input)} small />
+              <Action label={subscriptions.current.has(input.info.id) ? "Monitoring" : "Monitor"} onPress={() => listen(input)} small />
             </View>
           ))}
           {outputs.map((output) => (
@@ -205,7 +224,7 @@ export default function App() {
         </Section>
 
         <Section title="4. Session log">
-          <Text style={styles.muted}>Local in-memory diagnostic log. Copy or export functionality can be added after the first device session.</Text>
+          <Text style={styles.muted}>Local in-memory diagnostic log. Export is not yet implemented.</Text>
           {logs.map((entry, index) => (
             <View key={`${entry.at}-${index}`} style={styles.logRow}>
               <Text style={styles.logTime}>{entry.at}</Text>
@@ -218,8 +237,6 @@ export default function App() {
     </SafeAreaView>
   );
 }
-
-const activeSubscriptions: Array<() => void> = [];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return <View style={styles.section}><Text style={styles.sectionTitle}>{title}</Text>{children}</View>;
