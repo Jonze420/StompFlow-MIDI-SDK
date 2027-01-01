@@ -9,7 +9,7 @@ This is a development/test application, not a production StompFlow release. It d
 - Android phone/tablet with USB host/OTG support.
 - USB data cable and any required OTG adapter.
 - M-VAVE FM-1 powered and running the Groove OS version being tested.
-- Node.js 20+ and pnpm 9.15.0.
+- Node.js 22.13+ and pnpm 9.15.0 (Expo SDK 58 requirement).
 - Android Studio/SDK for a native development build.
 
 ## Install and build
@@ -18,6 +18,7 @@ From the repository root:
 ```sh
 pnpm install
 pnpm --filter @stompflow/hardware-test-lab exec expo install --fix
+pnpm --filter @stompflow/hardware-test-lab typecheck
 pnpm --filter @stompflow/hardware-test-lab android
 ```
 
