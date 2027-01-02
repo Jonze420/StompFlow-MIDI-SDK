@@ -1,0 +1,24 @@
+# StompFlow MWAVE for the M-VAVE FM-1: fm1-base's build settings
+name = "MWAVE"
+title = "StompFlow MWAVE"
+id_prefix = "FM-1_4207"        # the package's identity: dev FM-1_420700, release 1.2.0 = FM-1_4207010200
+usb_manufacturer = "StompFlow Studios"
+usb_product = "MWAVE FM-1"     # StompFlow's MIDI SDK finds the unit by "FM-1" in this name
+o2 = []
+words = "words.tsv"
+midi_stamp = true              # a clock that comes in is timed when it lands
+ble = true                     # Bluetooth MIDI: a phone, a computer or a VIBE
+ble_stack = "own"              # fm1-base's open stack: no closed library linked
+ble_pairing = true
+ble_central = true             # the FM-1 can connect to "VIBE FM" itself
+# USB audio both ways is on by default: the computer records MWAVE, and plays into it (MIXER: Guitar / Mic In)
+tagline = "StompFlow MWAVE: synth, sequencer, pedals and looper"
+repo = "https://github.com/Jonze420/StompFlow-MIDI-SDK"
+licence = "Apache-2.0"
+credits = "Built on fm1-base and felucca-bsp (MPL-2.0)."
+author = "Jonze Ink LLC / StompFlow Studios"
+description = "A six-voice dual-oscillator synth with a resonant filter, 16 steps in four scenes, six drums, a 303 and a pad layer, nine pedals and a pocket looper. Links with MWAVE on a VIBE FM over USB or Bluetooth MIDI."
+tags = ["synth", "groovebox"]
+install = "https://github.com/Jonze420/StompFlow-MIDI-SDK"
+site = "https://github.com/Jonze420/StompFlow-MIDI-SDK"
+screenshot = "docs/screen.png"

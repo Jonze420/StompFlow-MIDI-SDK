@@ -3,6 +3,10 @@
   "references": [
     { "path": "./packages/midi-core" },
     { "path": "./packages/midi-clock" },
-    { "path": "./packages/driver-mwave-fm1" }
+    { "path": "./packages/driver-mwave-fm1" },
+    { "path": "./packages/mwave-link" },
+    { "path": "./packages/ble-midi" },
+    { "path": "./packages/transport-web-midi" },
+    { "path": "./packages/transport-web-bluetooth" }
   ]
 }

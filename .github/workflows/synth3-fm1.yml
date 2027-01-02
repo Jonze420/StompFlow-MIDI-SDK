@@ -1,0 +1,28 @@
+name: Build MWAVE for the FM-1
+
+# Compiles our own MWAVE firmware (not Groove OS) and keeps the package as a build artifact. It does not publish or release.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "apps/stompflow-synth3/core/**"
+      - "apps/stompflow-synth3/fm1/**"
+      - ".github/workflows/synth3-fm1.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libfribidi0 && pip install pillow
+      - run: sh apps/stompflow-synth3/fm1/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mwave-fm1-UNTESTED
+          path: |
+            apps/stompflow-synth3/build/*.fwsc
+            apps/stompflow-synth3/build/SHA256SUMS

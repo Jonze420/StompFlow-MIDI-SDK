@@ -4,6 +4,8 @@ Shared MIDI SDK and hardware integration framework for StompFlow Studios.
 
 **First hardware target:** M-VAVE FM-1 running Groove OS.
 
+![StompFlow Synth3](docs/images/2027-01-02/synth3-desktop-forge.png)
+
 ## Goals
 
 - Provide one reusable MIDI architecture for StompFlow, StompFlow Synth / TeensyApp, and Synth2.
@@ -24,8 +26,10 @@ This repository is the initial architecture and SDK foundation. Hardware-specifi
 | USB MIDI hardware test | TODO |
 | BLE-MIDI hardware test | TODO |
 | StompFlow integration | TODO |
-| Synth / TeensyApp integration | TODO |
-| Synth2 integration | TODO |
+| Synth / TeensyApp integration | UNVERIFIED: built and merged, not tried on a phone or FM-1 |
+| Synth2 integration | UNVERIFIED: built and merged, not tried with an FM-1 |
+| Synth3 and MWAVE 1.4 for the FM-1 | IN PROGRESS, simulator-tested only |
+| Web MIDI adapter, MWAVE Link, Bluetooth MIDI packets | IMPLEMENTED, UNVERIFIED on hardware |
 
 ## Workspace
 
@@ -35,6 +39,8 @@ This repository is the initial architecture and SDK foundation. Hardware-specifi
 - `docs/architecture.md` — system architecture and boundaries.
 - `docs/fm1-implementation.md` — first hardware driver plan.
 - `docs/hardware-test-plan.md` — verification checklist.
+- `packages/mwave-link`, `packages/ble-midi`, `packages/transport-web-midi`, `packages/transport-web-bluetooth` — companion support for the StompFlow apps. See `docs/companion-integration.md`.
+- `apps/stompflow-synth3` — StompFlow Synth3 and the MWAVE firmware for the FM-1.
 - `apps/hardware-test-lab` — planned diagnostics application.
 
 ## Development

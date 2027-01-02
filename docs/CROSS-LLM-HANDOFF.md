@@ -1,6 +1,6 @@
 # Cross-LLM Project Handoff
 
-**Updated:** 2027-01-01  
+**Updated:** 2027-01-02  
 **Repository:** `Jonze420/StompFlow-MIDI-SDK`  
 **Default branch:** `main`  
 **Current SDK version:** `0.1.0`  
@@ -13,6 +13,15 @@ Create one shared MIDI SDK for:
 3. Synth2
 
 First target is the M-VAVE FM-1 running Groove OS. Later hardware targets may be added through isolated device profiles and drivers. Preserve offline-first behavior and consume the SDK as a pinned/versioned dependency.
+
+## Update 2027-01-02
+- **Branch:** `claude/magical-mendel-j0wjat`, started from `875a193`. Not merged.
+- **Goal:** the MWAVE app for the FM-1, with companion support in StompFlow (web, iOS, Android) and Synth3.
+- **Added:** `apps/stompflow-synth3`, three packages, `MEMORY.md`, `docs/companion-integration.md`, the lockfile and a firmware workflow.
+- **Checked:** see `logs/2027-01-02-development-log.md`. All of it ran in simulators or with stand-in ports. Hardware is UNVERIFIED.
+- **Blocked:** a physical FM-1 test. The JieLi compiler host was not reachable from the development container, so GitHub Actions compiles the firmware. It passed: [run 53258404821](https://github.com/Jonze420/StompFlow-MIDI-SDK/actions/runs/53258404821).
+- **Next:** 1. Test MWAVE 1.4 and the three apps on a physical FM-1, using `docs/hardware-test-plan.md`. StompFlow web, Synth2 and StompFlow Synth (`TeensyApp`) have the FM-1 link in `main` since 2027-01-02; the phone app needs a development build. 2. Review and merge this repository's branch. 3. Choose one Android ID for StompFlow Synth, because its two `app.json` files differ.
+- **Do not:** merge, publish, change consumer apps, or send MWAVE Link to Groove OS.
 
 ## Repository baseline
 
@@ -37,13 +46,14 @@ Existing areas confirmed in the repository at handoff preparation:
 | FM-1 device profile | UNVERIFIED | Conservative identity/capability matching only; no physical FM-1 validation. |
 | Groove OS MIDI behavior | UNVERIFIED | No authoritative protocol map or captured hardware evidence recorded. |
 | Native USB MIDI adapter | TODO | Not implemented. |
-| BLE-MIDI adapter | TODO | Not implemented. |
-| Web MIDI adapter | TODO | Not implemented. |
+| BLE-MIDI adapter | TODO | Packet format done in `packages/ble-midi`; no native connection yet. |
+| Web Bluetooth adapter | UNVERIFIED | `packages/transport-web-bluetooth`; tested with a stand-in device. |
+| Web MIDI adapter | UNVERIFIED | `packages/transport-web-midi`; tested with stand-in ports. |
 | Hardware Test Lab app | TODO | Planned only; no app implementation yet. |
 | Android/iOS physical testing | TODO | No successful hardware test evidence recorded. |
 | CI status | UNVERIFIED | Prior lookup returned no run for the inspected test commit. Do not claim CI passed. |
-| Lockfile | TODO | No `pnpm-lock.yaml` was confirmed in the inspected file set. |
-| Production app integrations | TODO | No consumer app repository was modified. |
+| Lockfile | SOURCE | `pnpm-lock.yaml` added 2027-01-02. |
+| Production app integrations | UNVERIFIED | StompFlow web, StompFlow Synth and Synth2, each in `main` since 2027-01-02. Not tried on a physical FM-1. |
 
 ## Engineering decisions
 - Core API remains transport-independent.
