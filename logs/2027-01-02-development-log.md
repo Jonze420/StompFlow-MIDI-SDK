@@ -31,8 +31,9 @@
 | MWAVE 1.4 in fm1-base's simulator, `basic.txt` and `pedals.txt` | Passed |
 | Synth3 linked to MWAVE 1.3 and 1.4 in the simulator | Passed |
 | `mwave-link` package against MWAVE 1.4 in the simulator | Passed |
-| `.fwsc` for the FM-1 | NOT BUILT here: BLOCKED, the JieLi compiler host is not reachable from the container |
-| GitHub Actions | Not run when this was written |
+| `.fwsc` for the FM-1, compiled by GitHub Actions at `73ad0aa` | Passed, [run 53258404821](https://github.com/Jonze420/StompFlow-MIDI-SDK/actions/runs/53258404821). Development build, 617,792 bytes, SHA-256 `ce465738aaf1ad6473fff4a6b5ba0b478f390ac7f17e9c8b51fdbe90c9d77804` |
+| FM-1 memory, from that build | Fits: RAM 59,100 of 98,304 bytes, pool 293,508 of 344,064 |
+| "Validate SDK" workflow | Not run: it starts only for `main` and pull requests |
 
 ## Evidence
 - **UNVERIFIED:** everything on a physical FM-1, real USB and Bluetooth, and iOS and Android.
@@ -40,7 +41,6 @@
 - **INFERENCE:** MWAVE 1.3 and 1.4 link with each other because 1.3 ignores bank 83. This held in the simulator.
 
 ## Next
-1. Read the firmware workflow's result.
-2. Test on a physical FM-1, starting with processor load.
-3. Add the packages to StompFlow web, after authorization.
-4. Native MIDI modules for Android, then iOS.
+1. Test on a physical FM-1, starting with processor load.
+2. Add the packages to StompFlow web, after authorization.
+3. Native MIDI modules for Android, then iOS.

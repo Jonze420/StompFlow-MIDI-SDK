@@ -19,8 +19,8 @@ First target is the M-VAVE FM-1 running Groove OS. Later hardware targets may be
 - **Goal:** the MWAVE app for the FM-1, with companion support in StompFlow (web, iOS, Android) and Synth3.
 - **Added:** `apps/stompflow-synth3`, three packages, `MEMORY.md`, `docs/companion-integration.md`, the lockfile and a firmware workflow.
 - **Checked:** see `logs/2027-01-02-development-log.md`. All of it ran in simulators or with stand-in ports. Hardware is UNVERIFIED.
-- **Blocked:** a physical FM-1 test. The JieLi compiler host was not reachable from the development container, so GitHub Actions has to compile the firmware.
-- **Next:** 1. check the firmware workflow's result. 2. Test on an FM-1 using `docs/hardware-test-plan.md`. 3. Add the packages to StompFlow web, once its owner authorizes that. 4. Native MIDI modules for Android, then iOS.
+- **Blocked:** a physical FM-1 test. The JieLi compiler host was not reachable from the development container, so GitHub Actions compiles the firmware. It passed: [run 53258404821](https://github.com/Jonze420/StompFlow-MIDI-SDK/actions/runs/53258404821).
+- **Next:** 1. Test on an FM-1 using `docs/hardware-test-plan.md`. 2. Add the packages to StompFlow web, once its owner authorizes that. 3. Native MIDI modules for Android, then iOS.
 - **Do not:** merge, publish, change consumer apps, or send MWAVE Link to Groove OS.
 
 ## Repository baseline
