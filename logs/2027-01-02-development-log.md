@@ -156,3 +156,31 @@ Synth2's branch is now [pull request 1](https://github.com/Jonze420/stompflow-sy
 | StompFlow Synth: typecheck, `test:midi`, `test:audio`, `test:loopz`, `test:fm1`, browser test | Passed: 5, 14, 9 and 11 tests |
 
 **UNVERIFIED:** a physical FM-1, and real USB and Bluetooth connections.
+
+---
+
+## Sixth entry: second round of review findings
+
+Nine findings, five on Synth2 and four on StompFlow Synth. One was already answered by the fifth entry. The other eight were right and are fixed, also in the other apps where the same problem existed.
+
+- **Scene (all three apps).** Send assumed scene A. It now asks MWAVE for everything, reads the scene, which comes first in the answer, ignores the rest and replaces that scene. While the scene is unknown, pattern changes wait for Get or Send. MWAVE has no message that asks for the scene alone.
+- **Found while testing (all three apps).** A change within about 60 ms of a scene change could carry the old pattern into the new scene.
+- **Get during Send (all three apps)** ends that Send, which is no longer reported as complete.
+- **Continue (Synth2, StompFlow web)** goes on where Stop was, or at the song position. StompFlow Synth still ignores Continue.
+- **Play on a device before Start Engine (Synth2)** now joins in once the engine runs.
+- **DX7 patches over Bluetooth (Synth2)** are no longer called sent. The Bluetooth package does not carry SysEx.
+- **Notes sent before the link starts (StompFlow Synth, Synth2)** still get their note-off.
+- **Osc Mix and mute (StompFlow Synth).** One oscillator changed on the FM-1 moves Osc Mix. A muted track is sent as steps that are off, and a step switched on there unmutes it.
+
+### Checks
+| Check | Outcome |
+|---|---|
+| Synth2: lint, build, `npm test`, browser test | Passed, 15 tests |
+| StompFlow web: build, `npm test`, browser test | Passed, 10 tests |
+| StompFlow web: lint | The same 2 errors as before this work |
+| StompFlow Synth: typecheck, `test:midi`, `test:audio`, `test:loopz`, `test:fm1`, browser test | Passed: 5, 14, 9 and 17 tests |
+| StompFlow Synth: web, iOS and Android export | Passed |
+
+The simulator runs of Synth2 and StompFlow Synth use scene B. The note-off fix has no test of its own.
+
+**UNVERIFIED:** a physical FM-1, and real USB and Bluetooth connections.

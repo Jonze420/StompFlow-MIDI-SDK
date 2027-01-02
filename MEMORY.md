@@ -22,6 +22,7 @@ An MWAVE app for the FM-1, with companion support in the StompFlow apps (web, iO
 - CA-72 and DW-303 are GPL-3.0. Synth3 is Apache-2.0, so their code stays out unless the owner chooses to change the licence.
 - `iOS-synth` was an empty repository on 2027-01-02.
 - StompFlow web sends link messages only when the device's name contains MWAVE or the person says so. Otherwise it sends drum clock only.
+- MWAVE names its open scene only when it changes, or first in its answer to "send me everything". An app must know it before it writes pattern steps; never assume scene A (2027-01-02).
 
 ## Open
 - Nothing has been tested on a physical FM-1.
