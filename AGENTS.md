@@ -5,6 +5,8 @@ These instructions apply to every human or AI agent working in this repository, 
 ## Mission
 Build a reusable, offline-first MIDI SDK shared by StompFlow, StompFlow Synth / TeensyApp, and Synth2. First hardware target: M-VAVE FM-1 running Groove OS.
 
+The repository also holds the MWAVE app for the FM-1 and StompFlow Synth3 (`apps/stompflow-synth3`), and the packages that give the StompFlow apps (web, iOS, Android) companion support. Read `MEMORY.md` for current facts and decisions.
+
 ## Source of truth and change discipline
 - GitHub `main` is the version-controlled source of truth.
 - Read this file, `README.md`, relevant `docs/*.md`, and the latest `logs/*development-log.md` before making changes.
@@ -33,6 +35,15 @@ Never convert a TODO, mock, simulator result, successful build, or code inspecti
 - Expo Go is not proof of custom native USB/BLE support. Use compatible Expo development builds and verify native module compatibility for the target SDK.
 - MIDI carries control/performance messages, not audio. External audio capture is a separate signal path.
 - Keep local operation offline-first; no cloud account/backend is required for hardware communication.
+
+## MWAVE and Synth3
+- MWAVE is StompFlow's own firmware on the open fm1-base. Groove OS rules above still apply in full: MWAVE contains nothing from it.
+- `core/` is shared by the firmware and Synth3. After changing it, run the core, page, link and simulator tests in `apps/stompflow-synth3/README.md`.
+- Add parameters only at the end of `core/params.h`, then run `node tools/gen-mwave-params.mjs`.
+- Send MWAVE Link messages only to a device that runs MWAVE.
+- Do not copy code from the GPL-3.0 repositories CA-72 and DW-303.
+- A simulator result is not hardware verification. Do not commit `.fwsc` files.
+- Put pictures for a dev log in `docs/images/YYYY-MM-DD/`. Update `MEMORY.md` when a fact or decision changes.
 
 ## Required workflow
 1. Inspect current branch, status, relevant code, tests, and latest logs.

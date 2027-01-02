@@ -1,0 +1,23 @@
+# Project memory
+
+Updated 2027-01-02. Short facts that every session needs. Rules are in `AGENTS.md`, history in `logs/`. This repository is public: no keys, personal details or stock firmware here.
+
+## Goal
+An MWAVE app for the FM-1, with companion support in the StompFlow apps (web, iOS, Android) and in StompFlow Synth3. It has to work over MIDI, USB MIDI and Bluetooth MIDI.
+
+## Where things are
+- `apps/stompflow-synth3/`: Synth3 (one HTML page) and the FM-1 firmware. They share `core/`.
+- `packages/mwave-link`, `ble-midi`, `transport-web-midi`: for the companion apps. See `docs/companion-integration.md`.
+- `docs/images/<date>/`: pictures for each dev log.
+
+## Decisions
+- MWAVE is StompFlow's own firmware on the open fm1-base. It is not Groove OS, and the ban on touching Groove OS firmware stands.
+- Parameters are numbered by their place in `core/params.h`. Add new ones only at the end, then run `node tools/gen-mwave-params.mjs`.
+- Parameters 128 and up use link bank 83. MWAVE 1.3 ignores it, so both versions link.
+- CA-72 and DW-303 are GPL-3.0. Synth3 is Apache-2.0, so their code stays out unless the owner chooses to change the licence.
+- `iOS-synth` was an empty repository on 2027-01-02.
+
+## Open
+- Nothing has been tested on a physical FM-1.
+- It is not known whether nine pedals fit the FM-1's processor time. The simulator does not measure that.
+- iOS and Android need native MIDI modules.

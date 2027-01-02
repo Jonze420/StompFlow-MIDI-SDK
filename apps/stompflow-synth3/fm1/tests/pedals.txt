@@ -1,0 +1,34 @@
+# the pedals of 1.4: parameters past 128 show and turn
+wait 700
+tap FX
+wait 60
+tap FX
+wait 60
+tap FX
+wait 60
+tap FX
+wait 60
+turn K1 2
+wait 200
+expect odon 1
+shot 14-overdrive.png
+tap FX
+wait 60
+turn K1 2
+wait 200
+expect choon 1
+shot 15-chorus.png
+tap FX
+wait 60
+tap FX
+wait 60
+tap FX
+wait 60
+tap FX
+wait 200
+shot 16-compressor.png
+tap FX
+wait 60
+tap FX
+wait 200
+shot 17-chain.png
