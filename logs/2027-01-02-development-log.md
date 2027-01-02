@@ -200,3 +200,15 @@ The owner merged [StompFlow web's pull request](https://github.com/Jonze420/stom
 The owner merged [Synth2's pull request](https://github.com/Jonze420/stompflow-synth2/pull/1) into `main` (dd9846e). The Cloudflare build that followed succeeded. StompFlow Synth's pull request is still open.
 
 **UNVERIFIED:** the live page itself, a physical FM-1, and real USB and Bluetooth connections.
+
+---
+
+## Ninth entry: StompFlow Synth merged
+
+The owner merged [StompFlow Synth's pull request](https://github.com/Jonze420/TeensyApp/pull/1) into `main` (966d4ed). The FM-1 link is now in `main` of all three apps. No phone build was started.
+
+**UNVERIFIED:** the app on a phone, a physical FM-1, and real USB and Bluetooth connections.
+
+### Next
+1. Test the three apps and MWAVE 1.4 with a physical FM-1.
+2. Decide which Android ID StompFlow Synth keeps: its two `app.json` files differ.
