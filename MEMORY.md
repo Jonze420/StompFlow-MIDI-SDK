@@ -11,6 +11,7 @@ An MWAVE app for the FM-1, with companion support in the StompFlow apps (web, iO
 - `docs/images/<date>/`: pictures for each dev log.
 - The firmware is compiled by the GitHub workflow "Build MWAVE for the FM-1". Its package is the artifact `mwave-fm1-UNTESTED`.
 - StompFlow web is the repository `stompflow-original`. Its FM-1 support is on the branch [`claude/fm1-companion`](https://github.com/Jonze420/stompflow-original/tree/claude/fm1-companion), not merged. It takes the packages as pinned files in `vendor/`.
+- StompFlow Synth is the repository `TeensyApp`: one Expo app for iPhone, Android and web. Its FM-1 support is on the branch [`claude/fm1-companion`](https://github.com/Jonze420/TeensyApp/tree/claude/fm1-companion), not merged. It takes the packages from `vendor/` too.
 
 ## Decisions
 - MWAVE is StompFlow's own firmware on the open fm1-base. It is not Groove OS, and the ban on touching Groove OS firmware stands.
@@ -23,4 +24,5 @@ An MWAVE app for the FM-1, with companion support in the StompFlow apps (web, iO
 ## Open
 - Nothing has been tested on a physical FM-1.
 - MWAVE 1.4 fits the FM-1's memory. It is not known whether nine pedals fit the FM-1's processor time. The simulator does not measure that.
-- iOS and Android need native MIDI modules.
+- StompFlow Synth has native MIDI modules, but the FM-1 link has not run on a phone. That needs a development build.
+- The phone apps of the StompFlow pedalboard still need native MIDI modules.

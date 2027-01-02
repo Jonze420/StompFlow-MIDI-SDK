@@ -74,3 +74,32 @@
 ### Next
 1. Review and merge the StompFlow web branch.
 2. Test it with a physical FM-1.
+
+---
+
+## Third entry: FM-1 support in StompFlow Synth
+
+**Authorized by the owner.** Repository `Jonze420/TeensyApp`, branch [`claude/fm1-companion`](https://github.com/Jonze420/TeensyApp/tree/claude/fm1-companion), commit `80f55c6`, started from `8905d28`. Not merged, and no store or cloud build was made. StompFlow web's branch is now [pull request 1](https://github.com/Jonze420/stompflow-original/pull/1), open.
+
+### Added
+- **FM-1 Link panel:** with MWAVE, the sound, four pedals, lead and drum steps, tempo, swing, Play and Stop go both ways. Other MIDI gear gets ordinary MIDI.
+- **Fixed for all gear in that app:** the first step follows the first external clock, and Bluetooth MIDI running status without a timestamp is read.
+
+![FM-1 Link, desktop](../docs/images/2027-01-02/synth-fm1-desktop.png)
+![FM-1 Link, phone size](../docs/images/2027-01-02/synth-fm1-phone.png)
+
+### Checks
+| Check | Outcome |
+|---|---|
+| `pnpm typecheck` | Passed |
+| `test:midi`, `test:audio`, `test:loopz`, `test:fm1` | Passed: 5, 14, 9 and 9 tests |
+| Send and Get against MWAVE 1.4 in the simulator | Passed |
+| `expo export` for web, iOS and Android | Bundles built |
+| The web app in Chromium with stand-in MIDI ports | Passed |
+
+### Evidence
+- **UNVERIFIED:** a physical FM-1, real USB and Bluetooth connections, and any iPhone or Android device.
+
+### Next
+1. Development build of StompFlow Synth, tested on a phone with an FM-1.
+2. Synth2 (`stompflow-synth2`), after authorization.

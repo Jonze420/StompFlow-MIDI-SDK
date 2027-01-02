@@ -1,6 +1,6 @@
 # FM-1 companion support in the StompFlow apps
 
-The apps stay in their own repositories and use these packages. So far only StompFlow web has them, on a branch.
+The apps stay in their own repositories and use these packages. So far StompFlow web and StompFlow Synth (`TeensyApp`) have them, each on a branch.
 
 | Package | What it does | Works in |
 |---|---|---|
@@ -13,8 +13,8 @@ The apps stay in their own repositories and use these packages. So far only Stom
 |---|---|---|
 | Synth3 | Built in, with its own copy of the protocol in C | Test with a physical FM-1 |
 | StompFlow web (`stompflow-original`) | Built, on the branch [`claude/fm1-companion`](https://github.com/Jonze420/stompflow-original/tree/claude/fm1-companion) | Merge it, and test with a physical FM-1 |
-| StompFlow Android | `mwave-link`, `ble-midi` | A native USB and Bluetooth module in a development build |
-| StompFlow iOS | `mwave-link`, `ble-midi` | A native CoreMIDI module in a development build. Do not count on Web MIDI there |
+| StompFlow Synth for iPhone, Android and web (`TeensyApp`) | Built, on the branch [`claude/fm1-companion`](https://github.com/Jonze420/TeensyApp/tree/claude/fm1-companion). It already had native USB and Bluetooth MIDI modules | Make a development build, and test with a phone and a physical FM-1 |
+| StompFlow pedalboard for iOS and Android | `mwave-link`, `ble-midi` | Its native source was not found in `stompflow-original`. It needs native USB and Bluetooth MIDI modules |
 
 ```ts
 import { WebMidiTransport } from "@stompflow/transport-web-midi";
