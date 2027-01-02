@@ -26,8 +26,8 @@ This repository is the initial architecture and SDK foundation. Hardware-specifi
 | USB MIDI hardware test | TODO |
 | BLE-MIDI hardware test | TODO |
 | StompFlow integration | TODO |
-| Synth / TeensyApp integration | UNVERIFIED: built on an unmerged branch, not tried on a phone or FM-1 |
-| Synth2 integration | UNVERIFIED: built on an unmerged branch, not tried with an FM-1 |
+| Synth / TeensyApp integration | UNVERIFIED: built and merged, not tried on a phone or FM-1 |
+| Synth2 integration | UNVERIFIED: built and merged, not tried with an FM-1 |
 | Synth3 and MWAVE 1.4 for the FM-1 | IN PROGRESS, simulator-tested only |
 | Web MIDI adapter, MWAVE Link, Bluetooth MIDI packets | IMPLEMENTED, UNVERIFIED on hardware |
 
