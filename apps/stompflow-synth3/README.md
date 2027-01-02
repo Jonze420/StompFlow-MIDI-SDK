@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="web/brand/synth3-logo-dark.svg"><img src="web/brand/synth3-logo-light.svg" alt="StompFlow Synth3" width="420"></picture>
+
 # StompFlow Synth3 and MWAVE for the FM-1
 
 One sound engine (`core/`) in two places:
@@ -44,6 +46,10 @@ node tests/sdk.mjs fm1/build/host/mwave_host build/sdk
 ```
 
 Before loading firmware on a real FM-1, read [docs/FM1-FIRST-RUN.md](docs/FM1-FIRST-RUN.md).
+
+## Logo
+
+The supplied logo files are in `web/brand/`: `synth3-logo-dark.svg` for dark backgrounds, `synth3-logo-light.svg` for light ones, `synth3-mark.svg` (the mark alone) and `synth3-icon.svg` (app icon). `synth3-icon-180.png` is the icon drawn at 180 px for home screens. `tools/page.mjs` puts them into the page, so it stays one offline file.
 
 ## Licences
 
