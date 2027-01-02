@@ -62,6 +62,8 @@ export function encodeDrum(d: Omit<Extract<MwaveLinkEvent, { type: "drum" }>, "t
 export const encodeScene = (scene: number): MidiMessage[] => nrpn(82, 1, int("scene", scene, 3) << 7);
 /** Asks the device for everything it has: about 2400 messages come back. */
 export const encodeRequestAll = (): MidiMessage[] => nrpn(82, 0, 0);
+/** Send once the last value is out, so a stray CC 6 or 38 from another source changes nothing. */
+export const encodeLinkEnd = (): MidiMessage[] => [{ data: Uint8Array.of(CC, 99, 127) }, { data: Uint8Array.of(CC, 98, 127) }];
 
 /** Turns incoming MIDI into link events. Keep one per input port. Messages that are not the link's give null. */
 export class MwaveLinkDecoder {

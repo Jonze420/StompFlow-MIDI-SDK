@@ -61,3 +61,24 @@ test("Web MIDI transport, with a stand-in for the browser", async () => {
   await assert.rejects(t.connect("nope"));
   await assert.rejects(WebMidiTransport.open({}));
 });
+
+test("Web Bluetooth transport, with a stand-in for the browser", async () => {
+  const { WebBluetoothMidiTransport } = await import("../packages/transport-web-bluetooth/dist/index.js");
+  const ch = Object.assign(new EventTarget(), { writes: [], limit: 20, async startNotifications() {}, async writeValueWithoutResponse(d) { if (d.length > this.limit) throw new Error("too long"); this.writes.push(d); } });
+  const device = Object.assign(new EventTarget(), { id: "d", name: "MWAVE", gatt: { connect: async () => ({ getPrimaryService: async () => ({ getCharacteristic: async () => ch }) }), disconnect() { device.dispatchEvent(new Event("gattserverdisconnected")); } } });
+  const t = new WebBluetoothMidiTransport({ requestDevice: async () => device });
+  const d = await t.requestDevice();
+  assert.equal((await t.listOutputs()).length, 0);
+  await t.connect(d.id);
+  const [out] = await t.listOutputs(d.id), [input] = await t.listInputs(d.id);
+  const sent = [...encodeParam("cutoff", 500), ...encodeParam("fx1", 2), ...encodeScene(1)];
+  sent.forEach((m) => out.send(m));
+  await new Promise((r) => setTimeout(r, 20));
+  assert.ok(ch.writes.every((w) => w.length <= 20));
+  assert.deepEqual(ch.writes.flatMap(parseBleMidi).map((m) => [...m.data]), sent.map((m) => [...m.data]));
+  const got = []; input.onMessage((m) => got.push([...m.data]));
+  ch.value = new DataView(Uint8Array.of(0x80, 0x80, 0xfa).buffer); ch.dispatchEvent(new Event("characteristicvaluechanged"));
+  assert.deepEqual(got, [[0xfa]]);
+  let n = 0; t.onChange(() => n++); await t.disconnect(d.id); assert.equal(n, 1); assert.equal((await t.listInputs()).length, 0);
+  await assert.rejects(new WebBluetoothMidiTransport(undefined).requestDevice());
+});

@@ -6,6 +6,7 @@
     { "path": "./packages/driver-mwave-fm1" },
     { "path": "./packages/mwave-link" },
     { "path": "./packages/ble-midi" },
-    { "path": "./packages/transport-web-midi" }
+    { "path": "./packages/transport-web-midi" },
+    { "path": "./packages/transport-web-bluetooth" }
   ]
 }

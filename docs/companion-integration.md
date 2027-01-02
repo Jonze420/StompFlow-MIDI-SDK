@@ -1,17 +1,18 @@
 # FM-1 companion support in the StompFlow apps
 
-The apps stay in their own repositories and use these packages. None of those repositories has been changed.
+The apps stay in their own repositories and use these packages. So far only StompFlow web has them, on a branch.
 
 | Package | What it does | Works in |
 |---|---|---|
 | `@stompflow/mwave-link` | Reads and writes MWAVE Link: knobs, steps, drums, scenes | Any JavaScript runtime |
 | `@stompflow/ble-midi` | Bluetooth MIDI packets | Any JavaScript runtime |
 | `@stompflow/transport-web-midi` | USB MIDI through the browser | Browsers with Web MIDI |
+| `@stompflow/transport-web-bluetooth` | Bluetooth MIDI through the browser | Browsers with Web Bluetooth |
 
 | App | Ready | Still to do |
 |---|---|---|
 | Synth3 | Built in, with its own copy of the protocol in C | Test with a physical FM-1 |
-| StompFlow web | The three packages | Add them to the app |
+| StompFlow web (`stompflow-original`) | Built, on the branch [`claude/fm1-companion`](https://github.com/Jonze420/stompflow-original/tree/claude/fm1-companion) | Merge it, and test with a physical FM-1 |
 | StompFlow Android | `mwave-link`, `ble-midi` | A native USB and Bluetooth module in a development build |
 | StompFlow iOS | `mwave-link`, `ble-midi` | A native CoreMIDI module in a development build. Do not count on Web MIDI there |
 

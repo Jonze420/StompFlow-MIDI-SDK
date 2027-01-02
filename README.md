@@ -39,7 +39,7 @@ This repository is the initial architecture and SDK foundation. Hardware-specifi
 - `docs/architecture.md` — system architecture and boundaries.
 - `docs/fm1-implementation.md` — first hardware driver plan.
 - `docs/hardware-test-plan.md` — verification checklist.
-- `packages/mwave-link`, `packages/ble-midi`, `packages/transport-web-midi` — companion support for the StompFlow apps. See `docs/companion-integration.md`.
+- `packages/mwave-link`, `packages/ble-midi`, `packages/transport-web-midi`, `packages/transport-web-bluetooth` — companion support for the StompFlow apps. See `docs/companion-integration.md`.
 - `apps/stompflow-synth3` — StompFlow Synth3 and the MWAVE firmware for the FM-1.
 - `apps/hardware-test-lab` — planned diagnostics application.
 

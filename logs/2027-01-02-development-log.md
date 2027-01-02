@@ -44,3 +44,33 @@
 1. Test on a physical FM-1, starting with processor load.
 2. Add the packages to StompFlow web, after authorization.
 3. Native MIDI modules for Android, then iOS.
+
+---
+
+## Second entry: FM-1 support in StompFlow web
+
+**Authorized by the owner.** Repository `Jonze420/stompflow-original`, branch [`claude/fm1-companion`](https://github.com/Jonze420/stompflow-original/tree/claude/fm1-companion), commit `751458d`, started from `96d0f9f`. Not merged or deployed by this work.
+
+### Added
+- **StompFlow web:** an FM-1 & MIDI page. With MWAVE, the pedals, drum pattern, tempo, Play and Stop go both ways. Other MIDI gear gets drum clock only.
+- **SDK:** `transport-web-bluetooth`, and `encodeLinkEnd` in `mwave-link`. Packed packages now contain their compiled files.
+
+![FM-1 page](../docs/images/2027-01-02/stompflow-web-fm1.png)
+![The FM-1's board in StompFlow](../docs/images/2027-01-02/stompflow-web-board.png)
+
+### Checks
+| Check | Outcome |
+|---|---|
+| SDK: `pnpm typecheck`, `pnpm test` | Passed, 10 tests |
+| StompFlow web: `npm ci`, `npm run build`, `npm test` | Passed, 7 tests |
+| StompFlow web in Chromium with MWAVE 1.4 in the simulator | Passed |
+| StompFlow web: `npm run lint` | 2 errors, both there before this work |
+| StompFlow web: `npm run typecheck` | Failed before this work; not run again |
+
+### Evidence
+- **UNVERIFIED:** a physical FM-1, real USB and Bluetooth connections, and clock timing by ear.
+- **SOURCE:** the simulator does not log clock ticks, so the page test adds them itself.
+
+### Next
+1. Review and merge the StompFlow web branch.
+2. Test it with a physical FM-1.

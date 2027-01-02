@@ -20,7 +20,7 @@ First target is the M-VAVE FM-1 running Groove OS. Later hardware targets may be
 - **Added:** `apps/stompflow-synth3`, three packages, `MEMORY.md`, `docs/companion-integration.md`, the lockfile and a firmware workflow.
 - **Checked:** see `logs/2027-01-02-development-log.md`. All of it ran in simulators or with stand-in ports. Hardware is UNVERIFIED.
 - **Blocked:** a physical FM-1 test. The JieLi compiler host was not reachable from the development container, so GitHub Actions compiles the firmware. It passed: [run 53258404821](https://github.com/Jonze420/StompFlow-MIDI-SDK/actions/runs/53258404821).
-- **Next:** 1. Test on an FM-1 using `docs/hardware-test-plan.md`. 2. Add the packages to StompFlow web, once its owner authorizes that. 3. Native MIDI modules for Android, then iOS.
+- **Next:** 1. Test on an FM-1 using `docs/hardware-test-plan.md`. 2. Review and merge StompFlow web's branch [`claude/fm1-companion`](https://github.com/Jonze420/stompflow-original/tree/claude/fm1-companion) (authorized and built 2027-01-02). 3. Native MIDI modules for Android, then iOS.
 - **Do not:** merge, publish, change consumer apps, or send MWAVE Link to Groove OS.
 
 ## Repository baseline
@@ -47,12 +47,13 @@ Existing areas confirmed in the repository at handoff preparation:
 | Groove OS MIDI behavior | UNVERIFIED | No authoritative protocol map or captured hardware evidence recorded. |
 | Native USB MIDI adapter | TODO | Not implemented. |
 | BLE-MIDI adapter | TODO | Packet format done in `packages/ble-midi`; no native connection yet. |
+| Web Bluetooth adapter | UNVERIFIED | `packages/transport-web-bluetooth`; tested with a stand-in device. |
 | Web MIDI adapter | UNVERIFIED | `packages/transport-web-midi`; tested with stand-in ports. |
 | Hardware Test Lab app | TODO | Planned only; no app implementation yet. |
 | Android/iOS physical testing | TODO | No successful hardware test evidence recorded. |
 | CI status | UNVERIFIED | Prior lookup returned no run for the inspected test commit. Do not claim CI passed. |
 | Lockfile | SOURCE | `pnpm-lock.yaml` added 2027-01-02. |
-| Production app integrations | TODO | No consumer app repository was modified. |
+| Production app integrations | UNVERIFIED | StompFlow web only, on an unmerged branch. |
 
 ## Engineering decisions
 - Core API remains transport-independent.

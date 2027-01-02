@@ -38,6 +38,15 @@ importers:
         specifier: workspace:*
         version: link:../midi-core
 
+  packages/transport-web-bluetooth:
+    dependencies:
+      '@stompflow/ble-midi':
+        specifier: workspace:*
+        version: link:../ble-midi
+      '@stompflow/midi-core':
+        specifier: workspace:*
+        version: link:../midi-core
+
   packages/transport-web-midi:
     dependencies:
       '@stompflow/midi-core':
