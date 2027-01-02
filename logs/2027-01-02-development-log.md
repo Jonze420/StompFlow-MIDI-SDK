@@ -192,3 +192,11 @@ The simulator runs of Synth2 and StompFlow Synth use scene B. The note-off fix h
 The owner merged [StompFlow web's pull request](https://github.com/Jonze420/stompflow-original/pull/1) into `main` (db9806f). The Cloudflare production build that followed succeeded. Synth2's and StompFlow Synth's pull requests are still open.
 
 **UNVERIFIED:** the live page itself, a physical FM-1, and real USB and Bluetooth connections.
+
+---
+
+## Eighth entry: Synth2 merged
+
+The owner merged [Synth2's pull request](https://github.com/Jonze420/stompflow-synth2/pull/1) into `main` (dd9846e). The Cloudflare build that followed succeeded. StompFlow Synth's pull request is still open.
+
+**UNVERIFIED:** the live page itself, a physical FM-1, and real USB and Bluetooth connections.
