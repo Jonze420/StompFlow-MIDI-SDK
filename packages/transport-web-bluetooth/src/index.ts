@@ -21,6 +21,7 @@ export class WebBluetoothMidiTransport implements MidiTransport {
   readonly kind = "ble" as const;
   private readonly links = new Map<string, Link>();
   private readonly changed = new Set<() => void>();
+  private readonly failed = new Set<(id: string) => void>();
 
   constructor(private readonly bluetooth: WebBluetooth | undefined = (globalThis.navigator as { bluetooth?: WebBluetooth } | undefined)?.bluetooth) {}
 
@@ -39,6 +40,12 @@ export class WebBluetoothMidiTransport implements MidiTransport {
   onChange(listener: () => void): () => void {
     this.changed.add(listener);
     return () => { this.changed.delete(listener); };
+  }
+
+  /** Called with the device's id when a message could not be written and was dropped. Returns a function that stops it. */
+  onSendError(listener: (id: string) => void): () => void {
+    this.failed.add(listener);
+    return () => { this.failed.delete(listener); };
   }
 
   async connect(id: string): Promise<void> {
@@ -79,7 +86,7 @@ export class WebBluetoothMidiTransport implements MidiTransport {
   async listOutputs(id?: string): Promise<readonly MidiOutput[]> {
     return this.open(id).map((link) => ({
       info: { id: link.device.id, name: link.device.name ?? "Bluetooth MIDI", direction: "output" as const, deviceId: link.device.id },
-      send: (message: MidiMessage): void => { if (link.ch) { link.queue.push(message); void flush(link); } },
+      send: (message: MidiMessage): void => { if (link.ch) { link.queue.push(message); void flush(link, () => this.failed.forEach((f) => f(link.device.id))); } },
     }));
   }
 
@@ -90,7 +97,7 @@ export class WebBluetoothMidiTransport implements MidiTransport {
 
 const describe = (d: Device): MidiDeviceInfo => ({ id: d.id, name: d.name ?? "Bluetooth MIDI", transport: "ble" });
 
-async function flush(link: Link): Promise<void> {
+async function flush(link: Link, lost: () => void): Promise<void> {
   if (link.busy) return;
   link.busy = true;
   try {
@@ -104,7 +111,7 @@ async function flush(link: Link): Promise<void> {
         try {
           await link.ch.writeValueWithoutResponse(packet);
         } catch {
-          if (link.mtu === 20 || !link.ch) { link.queue = []; break; }
+          if (link.mtu === 20 || !link.ch) { link.queue = []; lost(); break; }
           link.mtu = 20; /* the connection takes only small packets: send the rest again that way */
           link.queue.unshift(...packets.slice(i).flatMap((p) => parseBleMidi(p)));
           break;

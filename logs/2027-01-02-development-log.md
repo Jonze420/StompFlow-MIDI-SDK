@@ -135,3 +135,24 @@
 ### Next
 1. Test the three app branches with a physical FM-1 that runs MWAVE.
 2. Review and merge them, after authorization.
+
+---
+
+## Fifth entry: review findings on the app pull requests
+
+Synth2's branch is now [pull request 1](https://github.com/Jonze420/stompflow-synth2/pull/1), open. The automated review of StompFlow Synth's pull request had three findings. All were right and are fixed.
+
+- **A failed write was reported as sent.** Send now stops and says so, in all three apps. `transport-web-bluetooth` 0.1.1 adds `onSendError`, because it dropped such messages silently.
+- **An effect switched on before the FM-1's pedal order is known** can stay silent there. StompFlow Synth and Synth2 now say so. StompFlow web sends the slot with the pedal and was not affected.
+- **LFO waveform from the FM-1** now also reaches notes that are already sounding in StompFlow Synth.
+
+### Checks
+| Check | Outcome |
+|---|---|
+| SDK: `pnpm typecheck`, `pnpm test` | Passed, 11 tests |
+| Synth2: lint, build, `npm test`, browser test | Passed, 11 tests |
+| StompFlow web: build, `npm test`, browser test | Passed, 8 tests |
+| StompFlow web: lint | The same 2 errors as before this work |
+| StompFlow Synth: typecheck, `test:midi`, `test:audio`, `test:loopz`, `test:fm1`, browser test | Passed: 5, 14, 9 and 11 tests |
+
+**UNVERIFIED:** a physical FM-1, and real USB and Bluetooth connections.

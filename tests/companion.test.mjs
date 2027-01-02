@@ -82,3 +82,24 @@ test("Web Bluetooth transport, with a stand-in for the browser", async () => {
   let n = 0; t.onChange(() => n++); await t.disconnect(d.id); assert.equal(n, 1); assert.equal((await t.listInputs()).length, 0);
   await assert.rejects(new WebBluetoothMidiTransport(undefined).requestDevice());
 });
+
+test("Bluetooth reports a message that could not be written", async () => {
+  const { WebBluetoothMidiTransport } = await import("../packages/transport-web-bluetooth/dist/index.js");
+  let broken = false;
+  const ch = Object.assign(new EventTarget(), { startNotifications: async () => {}, writeValueWithoutResponse: async () => { if (broken) throw new Error("gone"); } });
+  const device = Object.assign(new EventTarget(), { id: "x", name: "MWAVE", gatt: { disconnect() {}, connect: async () => ({ getPrimaryService: async () => ({ getCharacteristic: async () => ch }) }) } });
+  const t = new WebBluetoothMidiTransport({ requestDevice: async () => device });
+  await t.requestDevice();
+  await t.connect("x");
+  const lost = [];
+  t.onSendError((id) => lost.push(id));
+  const [out] = await t.listOutputs("x");
+  const settle = () => new Promise((resolve) => { setTimeout(resolve, 10); });
+  out.send({ data: Uint8Array.of(0x90, 60, 100) });
+  await settle();
+  assert.deepEqual(lost, []);
+  broken = true;
+  out.send({ data: Uint8Array.of(0x80, 60, 0) });
+  await settle();
+  assert.deepEqual(lost, ["x"]);
+});
