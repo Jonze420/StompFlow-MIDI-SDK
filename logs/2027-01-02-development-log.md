@@ -184,3 +184,11 @@ Nine findings, five on Synth2 and four on StompFlow Synth. One was already answe
 The simulator runs of Synth2 and StompFlow Synth use scene B. The note-off fix has no test of its own.
 
 **UNVERIFIED:** a physical FM-1, and real USB and Bluetooth connections.
+
+---
+
+## Seventh entry: StompFlow web merged
+
+The owner merged [StompFlow web's pull request](https://github.com/Jonze420/stompflow-original/pull/1) into `main` (db9806f). The Cloudflare production build that followed succeeded. Synth2's and StompFlow Synth's pull requests are still open.
+
+**UNVERIFIED:** the live page itself, a physical FM-1, and real USB and Bluetooth connections.

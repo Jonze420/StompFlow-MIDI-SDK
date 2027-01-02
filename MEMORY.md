@@ -26,6 +26,7 @@ An MWAVE app for the FM-1, with companion support in the StompFlow apps (web, iO
 
 ## Open
 - Nothing has been tested on a physical FM-1.
+- StompFlow web's FM-1 link was merged on 2027-01-02, before a test on a physical FM-1. Synth2 and StompFlow Synth have open pull requests.
 - MWAVE 1.4 fits the FM-1's memory. It is not known whether nine pedals fit the FM-1's processor time. The simulator does not measure that.
 - StompFlow Synth has native MIDI modules, but the FM-1 link has not run on a phone. That needs a development build.
 - The phone apps of the StompFlow pedalboard still need native MIDI modules.
