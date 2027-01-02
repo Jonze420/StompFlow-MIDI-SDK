@@ -103,3 +103,35 @@
 ### Next
 1. Development build of StompFlow Synth, tested on a phone with an FM-1.
 2. Synth2 (`stompflow-synth2`), after authorization.
+
+---
+
+## Fourth entry: FM-1 support in Synth2, and the Synth3 logo
+
+**Authorized by the owner.** Synth2: repository `Jonze420/stompflow-synth2`, branch [`claude/fm1-companion`](https://github.com/Jonze420/stompflow-synth2/tree/claude/fm1-companion), commit `ac24fa0`, started from `0a4364c`. Not merged or deployed. StompFlow Synth's branch is now [pull request 1](https://github.com/Jonze420/TeensyApp/pull/1), open.
+
+### Added
+- **Synth2, FM-1 Link panel:** with MWAVE, the sound, effects, modulation matrix, open pattern, six drum tracks, tempo, swing, Play and Stop go both ways. It works over USB and Bluetooth.
+- **Synth2, other MIDI gear:** ordinary MIDI as before, plus clock, start and stop in both directions when switched on.
+- **Synth3:** the owner's logo in the header, for dark and light, and as the page icon (commit `0e1dd98`).
+
+![Synth2, desktop](../docs/images/2027-01-02/synth2-fm1-desktop.png)
+![Synth2, phone size](../docs/images/2027-01-02/synth2-fm1-phone.png)
+![Synth3 logo](../docs/images/2027-01-02/synth3-logo-desktop.png)
+
+### Checks
+| Check | Outcome |
+|---|---|
+| Synth2: `npm run lint`, `npm run build` | Passed |
+| Synth2: `npm test`, with Send and Get against MWAVE 1.4 in the simulator | Passed, 9 tests |
+| Synth2 in Chromium with stand-in MIDI and Bluetooth ports, and offline | Passed |
+| Synth3: `tests/page.mjs` | Passed |
+
+### Evidence
+- **UNVERIFIED:** a physical FM-1, real USB and Bluetooth connections, and clock timing by ear.
+- **SOURCE:** the conversion of units follows `apps/stompflow-synth3/tools/jamflow.mjs`.
+- **INFERENCE:** the same values do not sound identical on both, because the two synths are built differently.
+
+### Next
+1. Test the three app branches with a physical FM-1 that runs MWAVE.
+2. Review and merge them, after authorization.

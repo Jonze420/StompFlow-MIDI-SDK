@@ -12,6 +12,8 @@ An MWAVE app for the FM-1, with companion support in the StompFlow apps (web, iO
 - The firmware is compiled by the GitHub workflow "Build MWAVE for the FM-1". Its package is the artifact `mwave-fm1-UNTESTED`.
 - StompFlow web is the repository `stompflow-original`. Its FM-1 support is on the branch [`claude/fm1-companion`](https://github.com/Jonze420/stompflow-original/tree/claude/fm1-companion), not merged. It takes the packages as pinned files in `vendor/`.
 - StompFlow Synth is the repository `TeensyApp`: one Expo app for iPhone, Android and web. Its FM-1 support is on the branch [`claude/fm1-companion`](https://github.com/Jonze420/TeensyApp/tree/claude/fm1-companion), not merged. It takes the packages from `vendor/` too.
+- Synth2 is the web app `stompflow-synth2` (private repository). Its FM-1 support is on the branch [`claude/fm1-companion`](https://github.com/Jonze420/stompflow-synth2/tree/claude/fm1-companion), not merged. Its sound model is the AD-202 patch that MWAVE's factory sounds were converted from, so it shares more with the FM-1 than the other apps. The units are in its `src/lib/synth/fm1-link.js`.
+- Synth3's logo files are in `apps/stompflow-synth3/web/brand/`. `tools/page.mjs` puts them in the page.
 
 ## Decisions
 - MWAVE is StompFlow's own firmware on the open fm1-base. It is not Groove OS, and the ban on touching Groove OS firmware stands.
